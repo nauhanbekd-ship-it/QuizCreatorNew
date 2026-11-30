@@ -1,5 +1,6 @@
-﻿
+
 @page
+@model QuizCreatorNew.Pages.CreateQuizModel
 @{
     Layout = null;
     ViewData["Title"] = "Тест құрастыру";
@@ -45,68 +46,45 @@ button{background:linear-gradient(90deg,#168ce9,#6758ec);border:0;border-radius:
 <a href="/Team">👥 Біздің команда</a>
 </nav>
 </aside>
+
 <main>
 <h1>＋ Тест құрастыру</h1>
 <p class="subtitle">Өзіңнің жеке тестіңді дайында.</p>
 
 <section class="panel">
 <h2>Жаңа тест</h2>
-<form id="quizForm">
+
+<form method="post">
 <label>Тест атауы</label>
-<input id="quizTitle" type="text" placeholder="Мысалы: C# негіздері" required>
+<input asp-for="Title" placeholder="Мысалы: C# негіздері" required>
 
 <label>Сұрақ</label>
-<textarea id="question" placeholder="Сұрағыңды жаз..." required></textarea>
+<textarea asp-for="Question" placeholder="Сұрағыңды жаз..." required></textarea>
 
 <label>1-нұсқа</label>
-<input id="answer1" placeholder="Бірінші жауап" required>
+<input asp-for="Answer1" placeholder="Бірінші жауап" required>
 
 <label>2-нұсқа</label>
-<input id="answer2" placeholder="Екінші жауап" required>
+<input asp-for="Answer2" placeholder="Екінші жауап" required>
 
 <label>3-нұсқа</label>
-<input id="answer3" placeholder="Үшінші жауап" required>
+<input asp-for="Answer3" placeholder="Үшінші жауап" required>
 
 <label>4-нұсқа</label>
-<input id="answer4" placeholder="Төртінші жауап" required>
+<input asp-for="Answer4" placeholder="Төртінші жауап" required>
 
 <label>Дұрыс жауап нөмірі (1–4)</label>
-<input id="correct" type="number" min="1" max="4" placeholder="Мысалы: 2" required>
+<input asp-for="Correct" type="number" min="1" max="4" required>
 
 <button type="submit">Сақтау</button>
-<p id="message"></p>
 </form>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <p id="message">@Model.Message</p>
+}
 </section>
 </main>
 </div>
-
-<script>
-document.getElementById("quizForm").addEventListener("submit", function(e){
-    e.preventDefault();
-
-    const title = document.getElementById("quizTitle").value.trim();
-    const question = document.getElementById("question").value.trim();
-    const answers = [
-        document.getElementById("answer1").value.trim(),
-        document.getElementById("answer2").value.trim(),
-        document.getElementById("answer3").value.trim(),
-        document.getElementById("answer4").value.trim()
-    ];
-    const correct = Number(document.getElementById("correct").value);
-
-    if(correct < 1 || correct > 4){
-        document.getElementById("message").textContent = "Дұрыс жауап 1 мен 4 аралығында болуы керек.";
-        return;
-    }
-
-    const quizzes = JSON.parse(localStorage.getItem("myQuizzes") || "[]");
-    quizzes.push({title, question, answers, correct});
-    localStorage.setItem("myQuizzes", JSON.stringify(quizzes));
-
-    document.getElementById("message").textContent = "Тест осы браузерде сақталды!";
-    this.reset();
-});
-</script>
 </body>
 </html>
-

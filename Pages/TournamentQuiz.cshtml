@@ -1,0 +1,148 @@
+
+@page
+@model QuizCreatorNew.Pages.TournamentQuizModel
+@{
+    ViewData["Title"] = "Турнир тесті";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Турнир тесті | QUIZ CREATOR</title>
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    min-height:100vh;
+    background:#080e1d;
+    color:#edf3ff;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+.container{
+    width:100%;
+    max-width:750px;
+    background:#101c31;
+    border:1px solid #29466d;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 15px 50px #0005;
+}
+.logo{
+    color:#39c7ff;
+    font-weight:bold;
+    font-size:20px;
+    text-align:center;
+}
+h1{text-align:center;margin-top:20px}
+.question{
+    background:#14233c;
+    padding:25px;
+    border-radius:14px;
+    margin-top:25px;
+    font-size:21px;
+    line-height:1.5;
+}
+.answer{
+    display:block;
+    padding:17px;
+    margin-top:13px;
+    border:1px solid #29466d;
+    background:#0b1629;
+    border-radius:11px;
+    cursor:pointer;
+    transition:.2s;
+}
+.answer:hover{
+    border-color:#39c7ff;
+    background:#172d4b;
+}
+.answer input{margin-right:12px;accent-color:#39c7ff}
+button{
+    width:100%;
+    padding:16px;
+    margin-top:25px;
+    border:0;
+    border-radius:10px;
+    background:linear-gradient(90deg,#168ce9,#6758ec);
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover{opacity:.9}
+.message{
+    margin-top:20px;
+    padding:18px;
+    background:#123d3b;
+    border-radius:10px;
+    color:#6fffd0;
+    text-align:center;
+    line-height:1.6;
+}
+.finished{text-align:center;margin-top:20px}
+.back{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    color:#50d5ff;
+    text-decoration:none;
+}
+@@media(max-width:500px){
+    .container{padding:20px}
+    .question{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="logo">QUIZ CREATOR</div>
+    <h1>🏆 Турнир тесті</h1>
+
+    @if (Model.Quiz != null)
+    {
+        <div class="question">
+            **@Model.Quiz.Title**
+            <p>@Model.Quiz.Question</p>
+        </div>
+
+        @if (!Model.IsFinished)
+        {
+            <form method="post" asp-page-handler="Submit">
+                <input type="hidden" asp-for="Code" />
+
+                @for (int i = 0; i < Model.Quiz.Answers.Count; i++)
+                {
+                    <label class="answer">
+                        <input type="radio"
+                               name="Answer"
+                               value="@(i + 1)"
+                               required />
+                        @Model.Quiz.Answers[i]
+                    </label>
+                }
+
+                <button type="submit">Жауапты жіберу</button>
+            </form>
+        }
+        else
+        {
+            <div class="finished">
+                <div class="message">@Model.Message</div>
+                <a class="back" href="/Tournaments">Турнирлерге оралу</a>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="message">Тест жүктелуде...</div>
+    }
+</div>
+</body>
+</html>

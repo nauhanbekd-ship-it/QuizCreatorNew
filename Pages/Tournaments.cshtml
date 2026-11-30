@@ -29,8 +29,8 @@ h1{font-size:29px}
 .card{background:#14233c;border:1px solid #29466d;border-radius:14px;padding:22px}
 .card h3{margin:0 0 10px}
 .card p{color:#91a5c5;font-size:14px;line-height:1.6}
-input{width:100%;padding:14px;background:#0b1629;border:1px solid #29466d;border-radius:9px;color:white;margin-top:10px}
-input:focus{outline:2px solid #39c7ff}
+input,select{width:100%;padding:14px;background:#0b1629;border:1px solid #29466d;border-radius:9px;color:white;margin-top:10px}
+label{display:block;margin-top:14px}
 button{background:linear-gradient(90deg,#168ce9,#6758ec);border:0;border-radius:9px;color:white;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:14px;width:100%}
 .message{padding:15px;border-radius:10px;margin-top:20px;background:#123d3b;color:#6fffd0}
 .error{background:#4a202c;color:#ffb6c1}
@@ -60,7 +60,7 @@ button{background:linear-gradient(90deg,#168ce9,#6758ec);border:0;border-radius:
 
 <main class="main">
 <h1>🏆 Турнир орталығы</h1>
-<p class="subtitle">Өз турниріңді құр немесе басқа ойыншылардың турниріне шақыру коды арқылы қосыл.</p>
+<p class="subtitle">Тест таңда, турнир құр және достарыңды шақыр. Екі қатысушы жиналғанда турнир басталады.</p>
 
 @if (!string.IsNullOrEmpty(Model.Message))
 {
@@ -72,34 +72,43 @@ button{background:linear-gradient(90deg,#168ce9,#6758ec);border:0;border-radius:
 <section class="cards">
 <div class="card">
 <h3>⚔️ Турнир құру</h3>
-<p>Жаңа турнир ашып, достарыңа шақыру кодын жібер.</p>
+<p>Тестті таңдап, жаңа турнир аш.</p>
 
 <form method="post" asp-page-handler="Create">
-    <label>Турнир атауы</label>
-    <input asp-for="CreateTitle" placeholder="Мысалы: IT Champions League" maxlength="60" required>
+<label>Турнир атауы</label>
+<input asp-for="CreateTitle" placeholder="Мысалы: IT Champions League" maxlength="60" required>
 
-    <label>Ұйымдастырушының аты</label>
-    <input asp-for="CreatorName" placeholder="Атыңды енгіз" maxlength="30" required>
+<label>Ұйымдастырушының аты</label>
+<input asp-for="CreatorName" placeholder="Атыңды енгіз" maxlength="30" required>
 
-    <label>Қатысушылар саны (2–50)</label>
-    <input asp-for="MaxParticipants" type="number" min="2" max="50" value="10" required>
+<label>Тестті таңда</label>
+<select asp-for="SelectedQuizId" required>
+<option value="">-- Тест таңда --</option>
+@foreach (var quiz in Model.Quizzes)
+{
+    <option value="@quiz.Id">@quiz.Title</option>
+}
+</select>
 
-    <button type="submit">🏆 Турнир құру</button>
+<label>Қатысушылар саны (2–50)</label>
+<input asp-for="MaxParticipants" type="number" min="2" max="50" value="10" required>
+
+<button type="submit">🏆 Турнир құру</button>
 </form>
 </div>
 
 <div class="card">
 <h3>🔑 Кодпен қосылу</h3>
-<p>Ұйымдастырушы жіберген кодты енгізіп, турнирге тіркел.</p>
+<p>Ұйымдастырушы жіберген кодты енгіз.</p>
 
 <form method="post" asp-page-handler="Join">
-    <label>Турнир коды</label>
-    <input asp-for="JoinCode" placeholder="Мысалы: QZ-482135" maxlength="9" required>
+<label>Турнир коды</label>
+<input asp-for="JoinCode" placeholder="Мысалы: QZ-482135" maxlength="9" required>
 
-    <label>Ойыншының аты</label>
-    <input asp-for="PlayerName" placeholder="Атыңды енгіз" maxlength="30" required>
+<label>Ойыншының аты</label>
+<input asp-for="PlayerName" placeholder="Атыңды енгіз" maxlength="30" required>
 
-    <button type="submit">🚀 Турнирге қосылу</button>
+<button type="submit">🚀 Турнирге қосылу</button>
 </form>
 </div>
 </section>
@@ -123,6 +132,8 @@ else
             <div class="details">
                 Ұйымдастырушы: @tournament.CreatorName<br>
                 Қатысушылар: @tournament.Participants.Count / @tournament.MaxParticipants<br>
+                Тест: @(Model.Quizzes.FirstOrDefault(q => q.Id == tournament.QuizId)?.Title ?? "Тест табылмады")<br>
+                Күйі: @(tournament.Started ? "🟢 Басталды" : "🟡 Қатысушылар күтілуде")<br>
                 Құрылған уақыты: @tournament.CreatedAt.ToString("dd.MM.yyyy HH:mm")
             </div>
         </div>
@@ -131,5 +142,34 @@ else
 </section>
 </main>
 </div>
+
+@if (!string.IsNullOrWhiteSpace(Model.WatchCode))
+{
+    <script>
+    const watchCode = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WatchCode));
+
+    async function checkTournament() {
+        try {
+            const response = await fetch(
+                `/Tournaments?handler=Status&code=${encodeURIComponent(watchCode)}`
+            );
+
+            if (!response.ok) return;
+
+            const data = await response.json();
+
+            if (data.found && data.started && data.quizId) {
+                window.location.href =
+                    `/TournamentQuiz?code=${encodeURIComponent(watchCode)}`;
+            }
+        } catch (error) {
+            console.log("Турнир күйін тексеру қатесі:", error);
+        }
+    }
+
+    checkTournament();
+    setInterval(checkTournament, 2000);
+    </script>
+}
 </body>
 </html>
