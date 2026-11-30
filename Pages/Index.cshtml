@@ -1,0 +1,126 @@
+﻿
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Басты бет";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QUIZ CREATOR | Esports</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080e1d;color:#edf3ff}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d172b;border-right:1px solid #1c2b45;padding:28px 18px;flex-shrink:0}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px;margin-bottom:45px}
+.logo span{color:#39c7ff}
+.menu-title{color:#667b9e;font-size:11px;letter-spacing:2px;margin:25px 12px 12px}
+.nav a{display:block;color:#9caecc;text-decoration:none;padding:14px;margin:5px 0;border-radius:10px;font-size:14px}
+.nav a:hover,.nav a.active{background:linear-gradient(90deg,#164c83,#252a68);color:white}
+.main{flex:1;min-width:0;padding:30px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:32px;flex-wrap:wrap}
+.topbar h1{font-size:27px}
+.topbar p{color:#7f91ae;margin-top:7px;font-size:13px}
+.profile{background:#111f37;border:1px solid #253858;padding:12px 18px;border-radius:12px;color:#c6d7f2}
+.hero{padding:35px;border:1px solid #245b9a;border-radius:20px;background:radial-gradient(circle at 85% 20%,#284d9b 0,transparent 35%),linear-gradient(120deg,#102d57,#171c45);margin-bottom:25px}
+.hero-label{color:#50d5ff;font-size:12px;font-weight:bold;letter-spacing:3px}
+.hero h2{font-size:35px;margin:16px 0}
+.hero p{color:#b6c9e9;max-width:550px;line-height:1.7}
+.primary-btn{display:inline-block;margin-top:24px;background:linear-gradient(90deg,#168ce9,#6758ec);padding:14px 23px;border-radius:9px;color:white;text-decoration:none;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:25px}
+.stat{background:#101c31;border:1px solid #1e304d;border-radius:15px;padding:22px}
+.stat small{color:#8194b2}
+.stat h2{font-size:29px;margin-top:13px}
+.blue{color:#39c7ff}.purple{color:#a58aff}.green{color:#46dfb0}.orange{color:#ffb66b}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:30px 0 17px}
+.section-title h2{font-size:19px}
+.section-title span{color:#7389aa;font-size:12px}
+.content-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.panel{background:#101c31;border:1px solid #20314d;border-radius:16px;padding:22px;min-width:0}
+.tournament{padding:17px;background:#14233c;border:1px solid #263c5d;border-radius:12px;margin-top:13px}
+.tournament-top{display:flex;justify-content:space-between;gap:10px}
+.tournament h3{font-size:15px}
+.tournament p{color:#8297b8;font-size:12px;margin-top:9px}
+.status{color:#49dfb0;font-size:11px;background:#123d3b;padding:6px 9px;border-radius:20px;height:fit-content}
+.quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.action{display:block;background:#172946;border:1px solid #29466d;padding:17px 10px;border-radius:11px;text-align:center;color:#c9ddff;text-decoration:none;font-size:13px}
+.action:hover{background:#203b67}
+.footer{text-align:center;color:#526582;font-size:12px;margin-top:35px}
+@@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
+@@media(max-width:650px){.layout{display:block}.sidebar{width:100%;padding:17px}.logo{margin-bottom:15px}.menu-title{display:none}.nav{display:flex;flex-wrap:wrap}.nav a{padding:9px;font-size:12px}.main{padding:18px}.hero{padding:23px}.hero h2{font-size:26px}.stats{gap:10px}.stat{padding:15px}.stat h2{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">QUIZ <span>CREATOR</span></div>
+<div class="menu-title">НЕГІЗГІ МӘЗІР</div>
+<nav class="nav">
+<a class="active" href="/">🏠 Басты бет</a>
+<a href="/Tournaments">🏆 Турнирлер</a>
+<a href="/Tests">📝 Тесттер</a>
+<a href="/Results">📊 Нәтижелер</a>
+</nav>
+<div class="menu-title">БАСҚАРУ</div>
+<nav class="nav">
+<a href="/CreateQuiz">➕ Тест құрастыру</a>
+<a href="/MyQuiz">📚 Менің тесттерім</a>
+<a href="/Team">👥 Біздің команда</a>
+</nav>
+</aside>
+<main class="main">
+<header class="topbar">
+<div>
+<h1>Esports Dashboard</h1>
+<p>QUIZ CREATOR — білім мен бәсекенің орталығы</p>
+</div>
+<div class="profile">👤 Ойыншы панелі</div>
+</header>
+<section class="hero">
+<div class="hero-label">WELCOME TO THE ARENA</div>
+<h2>Білім алаңына қош келдің!</h2>
+<p>Өз біліміңді сына, жаңа тесттерден өт, турнирлерге қатыс және басқа ойыншылармен білім жарыстыр.</p>
+<a href="/Tournaments" class="primary-btn">Турнирлерге өту →</a>
+</section>
+<section class="stats">
+<div class="stat"><small>Барлық турнирлер</small><h2 class="blue">--</h2></div>
+<div class="stat"><small>Қатысушылар</small><h2 class="purple">--</h2></div>
+<div class="stat"><small>Жиналған XP</small><h2 class="green">--</h2></div>
+<div class="stat"><small>Менің деңгейім</small><h2 class="orange">--</h2></div>
+</section>
+<div class="section-title">
+<h2>Турнир орталығы</h2>
+<span>TOURNAMENT CENTER</span>
+</div>
+<section class="content-grid">
+<div class="panel">
+<h3>🏆 Танымал турнирлер</h3>
+<div class="tournament">
+<div class="tournament-top"><h3>IT Champions League</h3><span class="status">Жақында</span></div>
+<p>IT саласындағы біліміңді тексеріп, өз деңгейіңді көрсет.</p>
+</div>
+<div class="tournament">
+<div class="tournament-top"><h3>Knowledge Battle</h3><span class="status">Ашық</span></div>
+<p>Басқа қатысушылармен білім сайысына қатыс.</p>
+</div>
+<a href="/Tournaments" class="primary-btn">Барлық турнирлер →</a>
+</div>
+<div class="panel">
+<h3>⚡ Жылдам әрекеттер</h3>
+<div class="quick-actions">
+<a class="action" href="/Tournaments">🏆<br/>Турнирге қатысу</a>
+<a class="action" href="/Tournaments">🎮<br/>Турнир құру</a>
+<a class="action" href="/Tests">📝<br/>Тест тапсыру</a>
+<a class="action" href="/Results">📊<br/>Нәтижелер</a>
+</div>
+</div>
+</section>
+<div class="footer">QUIZ CREATOR ESPORTS © 2026</div>
+</main>
+</div>
+</body>
+</html>

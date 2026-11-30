@@ -1,0 +1,87 @@
+﻿
+@page
+@{
+    Layout = null;
+    ViewData["Title"] = "Біздің команда";
+}
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Біздің команда | QUIZ CREATOR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1d;color:#edf3ff;font-family:Arial}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d172b;padding:28px 18px;border-right:1px solid #24334c}
+.logo{font-size:21px;font-weight:bold;margin-bottom:40px}
+.logo span{color:#39c7ff}
+nav a{display:block;color:#a9bad5;text-decoration:none;padding:14px;border-radius:10px;margin:5px 0}
+nav a:hover,nav a.active{background:linear-gradient(90deg,#164c83,#252a68);color:white}
+main{flex:1;padding:35px;min-width:0}
+.subtitle{color:#91a5c5;line-height:1.6}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px}
+.member{background:#101c31;border:1px solid #29466d;border-radius:16px;padding:28px}
+.avatar{width:65px;height:65px;border-radius:50%;background:linear-gradient(135deg,#168ce9,#6758ec);display:grid;place-items:center;font-size:26px;margin-bottom:18px}
+.member h2{margin:0 0 10px}
+.member p{color:#91a5c5}
+.member a{display:inline-block;color:#39c7ff;text-decoration:none;margin-top:10px;font-weight:bold}
+.member a:hover{text-decoration:underline}
+@@media(max-width:700px){.layout{display:block}.sidebar{width:100%}main{padding:20px}.team{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">QUIZ <span>CREATOR</span></div>
+<nav>
+<a href="/">▦ Dashboard</a>
+<a href="/Tournaments">🏆 Турнирлер</a>
+<a href="/Tests">🎮 Тесттер</a>
+<a href="/Results">📊 Нәтижелер</a>
+<a href="/CreateQuiz">＋ Тест құрастыру</a>
+<a href="/MyQuiz">📚 Менің тесттерім</a>
+<a class="active" href="/Team">👥 Біздің команда</a>
+</nav>
+</aside>
+
+<main>
+<h1>👥 Біздің команда</h1>
+<p class="subtitle">QUIZ CREATOR жобасын әзірлеген команда мүшелері.</p>
+
+<div class="team">
+<div class="member">
+<div class="avatar">👨‍💻</div>
+<h2>Team Member 1</h2>
+<p>Жоба әзірлеушісі</p>
+<a href="https://www.instagram.com/nauhanbekov_a/" target="_blank" rel="noopener noreferrer">@@nauhanbekov_a ↗</a>
+</div>
+
+<div class="member">
+<div class="avatar">👨‍💻</div>
+<h2>Team Member 2</h2>
+<p>Жоба әзірлеушісі</p>
+<a href="https://www.instagram.com/elnur_um1rbek/" target="_blank" rel="noopener noreferrer">@@elnur_um1rbek ↗</a>
+</div>
+
+<div class="member">
+<div class="avatar">👨‍💻</div>
+<h2>Team Member 3</h2>
+<p>Жоба әзірлеушісі</p>
+<a href="https://www.instagram.com/m_elmura/" target="_blank" rel="noopener noreferrer">@@m_elmura ↗</a>
+</div>
+
+<div class="member">
+<div class="avatar">👨‍💻</div>
+<h2>Team Member 4</h2>
+<p>Жоба әзірлеушісі</p>
+<a href="https://www.instagram.com/aliyev_muhash/" target="_blank" rel="noopener noreferrer">@@aliyev_muhash ↗</a>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>
+

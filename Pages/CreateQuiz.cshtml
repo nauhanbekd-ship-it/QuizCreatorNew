@@ -1,0 +1,112 @@
+﻿
+@page
+@{
+    Layout = null;
+    ViewData["Title"] = "Тест құрастыру";
+}
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест құрастыру | QUIZ CREATOR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1d;color:#edf3ff;font-family:Arial}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d172b;padding:28px 18px;border-right:1px solid #24334c}
+.logo{font-size:21px;font-weight:bold;margin-bottom:40px}
+.logo span{color:#39c7ff}
+nav a{display:block;color:#a9bad5;text-decoration:none;padding:14px;border-radius:10px;margin:5px 0}
+nav a:hover,nav a.active{background:linear-gradient(90deg,#164c83,#252a68);color:white}
+main{flex:1;padding:35px;min-width:0}
+.subtitle{color:#91a5c5}
+.panel{max-width:850px;margin-top:25px;background:#101c31;border:1px solid #263858;padding:25px;border-radius:16px}
+label{display:block;margin:20px 0 8px}
+input,textarea{width:100%;padding:14px;background:#0b1629;border:1px solid #29466d;border-radius:9px;color:white;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+button{background:linear-gradient(90deg,#168ce9,#6758ec);border:0;border-radius:9px;color:white;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:18px}
+#message{color:#39c7ff;margin-top:15px}
+@@media(max-width:600px){.layout{display:block}.sidebar{width:100%}main{padding:20px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">QUIZ <span>CREATOR</span></div>
+<nav>
+<a href="/">▦ Dashboard</a>
+<a href="/Tournaments">🏆 Турнирлер</a>
+<a href="/Tests">🎮 Тесттер</a>
+<a href="/Results">📊 Нәтижелер</a>
+<a class="active" href="/CreateQuiz">＋ Тест құрастыру</a>
+<a href="/MyQuiz">📚 Менің тесттерім</a>
+<a href="/Team">👥 Біздің команда</a>
+</nav>
+</aside>
+<main>
+<h1>＋ Тест құрастыру</h1>
+<p class="subtitle">Өзіңнің жеке тестіңді дайында.</p>
+
+<section class="panel">
+<h2>Жаңа тест</h2>
+<form id="quizForm">
+<label>Тест атауы</label>
+<input id="quizTitle" type="text" placeholder="Мысалы: C# негіздері" required>
+
+<label>Сұрақ</label>
+<textarea id="question" placeholder="Сұрағыңды жаз..." required></textarea>
+
+<label>1-нұсқа</label>
+<input id="answer1" placeholder="Бірінші жауап" required>
+
+<label>2-нұсқа</label>
+<input id="answer2" placeholder="Екінші жауап" required>
+
+<label>3-нұсқа</label>
+<input id="answer3" placeholder="Үшінші жауап" required>
+
+<label>4-нұсқа</label>
+<input id="answer4" placeholder="Төртінші жауап" required>
+
+<label>Дұрыс жауап нөмірі (1–4)</label>
+<input id="correct" type="number" min="1" max="4" placeholder="Мысалы: 2" required>
+
+<button type="submit">Сақтау</button>
+<p id="message"></p>
+</form>
+</section>
+</main>
+</div>
+
+<script>
+document.getElementById("quizForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const title = document.getElementById("quizTitle").value.trim();
+    const question = document.getElementById("question").value.trim();
+    const answers = [
+        document.getElementById("answer1").value.trim(),
+        document.getElementById("answer2").value.trim(),
+        document.getElementById("answer3").value.trim(),
+        document.getElementById("answer4").value.trim()
+    ];
+    const correct = Number(document.getElementById("correct").value);
+
+    if(correct < 1 || correct > 4){
+        document.getElementById("message").textContent = "Дұрыс жауап 1 мен 4 аралығында болуы керек.";
+        return;
+    }
+
+    const quizzes = JSON.parse(localStorage.getItem("myQuizzes") || "[]");
+    quizzes.push({title, question, answers, correct});
+    localStorage.setItem("myQuizzes", JSON.stringify(quizzes));
+
+    document.getElementById("message").textContent = "Тест осы браузерде сақталды!";
+    this.reset();
+});
+</script>
+</body>
+</html>
+

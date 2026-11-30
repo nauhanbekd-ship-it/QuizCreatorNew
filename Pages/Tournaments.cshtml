@@ -1,0 +1,135 @@
+
+@page
+@model QuizCreatorNew.Pages.TournamentsModel
+@{
+    ViewData["Title"] = "Турнирлер";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Турнирлер | QUIZ CREATOR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1d;color:#edf3ff;font-family:Arial}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d172b;padding:28px 18px;border-right:1px solid #24334c;flex-shrink:0}
+.logo{font-size:21px;font-weight:bold;margin-bottom:40px}
+.logo span{color:#39c7ff}
+nav a{display:block;color:#a9bad5;text-decoration:none;padding:14px;border-radius:10px;margin:5px 0}
+nav a:hover,nav a.active{background:linear-gradient(90deg,#164c83,#252a68);color:white}
+.main{flex:1;padding:35px;min-width:0}
+h1{font-size:29px}
+.subtitle{color:#8194b2;margin-top:8px;line-height:1.6}
+.panel{margin-top:25px;background:#101c31;border:1px solid #263858;padding:25px;border-radius:16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:20px}
+.card{background:#14233c;border:1px solid #29466d;border-radius:14px;padding:22px}
+.card h3{margin:0 0 10px}
+.card p{color:#91a5c5;font-size:14px;line-height:1.6}
+input{width:100%;padding:14px;background:#0b1629;border:1px solid #29466d;border-radius:9px;color:white;margin-top:10px}
+input:focus{outline:2px solid #39c7ff}
+button{background:linear-gradient(90deg,#168ce9,#6758ec);border:0;border-radius:9px;color:white;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:14px;width:100%}
+.message{padding:15px;border-radius:10px;margin-top:20px;background:#123d3b;color:#6fffd0}
+.error{background:#4a202c;color:#ffb6c1}
+.tournament{background:#14233c;border:1px solid #29466d;border-radius:12px;padding:18px;margin-top:13px}
+.tournament-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.code{color:#50d5ff;font-weight:bold;letter-spacing:2px}
+.details{color:#91a5c5;font-size:13px;margin-top:10px;line-height:1.7}
+.empty{color:#8194b2;margin-top:15px}
+@@media(max-width:850px){.cards{grid-template-columns:1fr}}
+@@media(max-width:600px){.layout{display:block}.sidebar{width:100%}.main{padding:20px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">QUIZ <span>CREATOR</span></div>
+<nav>
+<a href="/">▦ Dashboard</a>
+<a class="active" href="/Tournaments">🏆 Турнирлер</a>
+<a href="/Tests">🎮 Тесттер</a>
+<a href="/Results">📊 Нәтижелер</a>
+<a href="/CreateQuiz">＋ Тест құрастыру</a>
+<a href="/MyQuiz">📚 Менің тесттерім</a>
+<a href="/Team">👥 Біздің команда</a>
+</nav>
+</aside>
+
+<main class="main">
+<h1>🏆 Турнир орталығы</h1>
+<p class="subtitle">Өз турниріңді құр немесе басқа ойыншылардың турниріне шақыру коды арқылы қосыл.</p>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="message @(Model.IsError ? "error" : "")">
+        @Model.Message
+    </div>
+}
+
+<section class="cards">
+<div class="card">
+<h3>⚔️ Турнир құру</h3>
+<p>Жаңа турнир ашып, достарыңа шақыру кодын жібер.</p>
+
+<form method="post" asp-page-handler="Create">
+    <label>Турнир атауы</label>
+    <input asp-for="CreateTitle" placeholder="Мысалы: IT Champions League" maxlength="60" required>
+
+    <label>Ұйымдастырушының аты</label>
+    <input asp-for="CreatorName" placeholder="Атыңды енгіз" maxlength="30" required>
+
+    <label>Қатысушылар саны (2–50)</label>
+    <input asp-for="MaxParticipants" type="number" min="2" max="50" value="10" required>
+
+    <button type="submit">🏆 Турнир құру</button>
+</form>
+</div>
+
+<div class="card">
+<h3>🔑 Кодпен қосылу</h3>
+<p>Ұйымдастырушы жіберген кодты енгізіп, турнирге тіркел.</p>
+
+<form method="post" asp-page-handler="Join">
+    <label>Турнир коды</label>
+    <input asp-for="JoinCode" placeholder="Мысалы: QZ-482135" maxlength="9" required>
+
+    <label>Ойыншының аты</label>
+    <input asp-for="PlayerName" placeholder="Атыңды енгіз" maxlength="30" required>
+
+    <button type="submit">🚀 Турнирге қосылу</button>
+</form>
+</div>
+</section>
+
+<section class="panel">
+<h2>📋 Барлық турнирлер</h2>
+
+@if (Model.Tournaments.Count == 0)
+{
+    <p class="empty">Әзірге турнир жоқ. Бірінші турнирді өзің құр!</p>
+}
+else
+{
+    @foreach (var tournament in Model.Tournaments.OrderByDescending(t => t.CreatedAt))
+    {
+        <div class="tournament">
+            <div class="tournament-top">
+                <h3>@tournament.Title</h3>
+                <span class="code">@tournament.Code</span>
+            </div>
+            <div class="details">
+                Ұйымдастырушы: @tournament.CreatorName<br>
+                Қатысушылар: @tournament.Participants.Count / @tournament.MaxParticipants<br>
+                Құрылған уақыты: @tournament.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+            </div>
+        </div>
+    }
+}
+</section>
+</main>
+</div>
+</body>
+</html>

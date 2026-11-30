@@ -1,0 +1,107 @@
+﻿
+@page
+@{
+    Layout = null;
+    ViewData["Title"] = "Менің тесттерім";
+}
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Менің тесттерім | QUIZ CREATOR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1d;color:#edf3ff;font-family:Arial}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d172b;padding:28px 18px;border-right:1px solid #24334c}
+.logo{font-size:21px;font-weight:bold;margin-bottom:40px}
+.logo span{color:#39c7ff}
+nav a{display:block;color:#a9bad5;text-decoration:none;padding:14px;border-radius:10px;margin:5px 0}
+nav a:hover,nav a.active{background:linear-gradient(90deg,#164c83,#252a68);color:white}
+main{flex:1;padding:35px;min-width:0}
+.subtitle{color:#91a5c5}
+.panel{margin-top:25px;background:#101c31;border:1px solid #263858;padding:25px;border-radius:16px}
+.quiz-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:20px}
+.card{background:#14233c;border:1px solid #29466d;border-radius:14px;padding:22px}
+.card h3{margin-top:0}
+.card p{color:#91a5c5;line-height:1.5}
+button{background:linear-gradient(90deg,#168ce9,#6758ec);border:0;border-radius:9px;color:white;padding:11px 16px;font-weight:bold;cursor:pointer}
+.delete{background:#8e304b;margin-left:7px}
+.empty{color:#91a5c5;text-align:center;padding:35px}
+@@media(max-width:800px){.quiz-list{grid-template-columns:1fr 1fr}}
+@@media(max-width:600px){.layout{display:block}.sidebar{width:100%}main{padding:20px}.quiz-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">QUIZ <span>CREATOR</span></div>
+<nav>
+<a href="/">▦ Dashboard</a>
+<a href="/Tournaments">🏆 Турнирлер</a>
+<a href="/Tests">🎮 Тесттер</a>
+<a href="/Results">📊 Нәтижелер</a>
+<a href="/CreateQuiz">＋ Тест құрастыру</a>
+<a class="active" href="/MyQuiz">📚 Менің тесттерім</a>
+<a href="/Team">👥 Біздің команда</a>
+</nav>
+</aside>
+<main>
+<h1>📚 Менің тесттерім</h1>
+<p class="subtitle">Өзің құрастырған тесттердің тізімі.</p>
+<section class="panel">
+<h2>Сақталған тесттер</h2>
+<div id="quizList" class="quiz-list"></div>
+</section>
+</main>
+</div>
+
+<script>
+function renderQuizzes(){
+    const list = document.getElementById("quizList");
+    const quizzes = JSON.parse(localStorage.getItem("myQuizzes") || "[]");
+
+    if(quizzes.length === 0){
+        list.innerHTML = '<div class="empty">Әзірге тест жоқ. Алдымен жаңа тест құрастыр!</div>';
+        return;
+    }
+
+    list.innerHTML = "";
+
+    quizzes.forEach((quiz, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const title = document.createElement("h3");
+        title.textContent = "📝 " + quiz.title;
+
+        const question = document.createElement("p");
+        question.textContent = quiz.question;
+
+        const count = document.createElement("p");
+        count.textContent = "Сұрақ саны: 1";
+
+        const remove = document.createElement("button");
+        remove.className = "delete";
+        remove.textContent = "Жою";
+        remove.onclick = function(){
+            if(confirm("Осы тесті жоясың ба?")){
+                const updated = JSON.parse(localStorage.getItem("myQuizzes") || "[]");
+                updated.splice(index, 1);
+                localStorage.setItem("myQuizzes", JSON.stringify(updated));
+                renderQuizzes();
+            }
+        };
+
+        card.append(title, question, count, remove);
+        list.appendChild(card);
+    });
+}
+
+renderQuizzes();
+</script>
+</body>
+</html>
+
