@@ -20,266 +20,49 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
-    margin:0;
-    background:#080e1d;
-    color:#edf3ff;
-    font-family:Arial,sans-serif;
-}
-
+body{margin:0;background:#080e1d;color:#edf3ff;font-family:Arial,sans-serif}
 .layout{display:flex;min-height:100vh}
-
-.sidebar{
-    width:245px;
-    background:#0d172b;
-    padding:28px 18px;
-    border-right:1px solid #24334c;
-    flex-shrink:0;
-}
-
-.logo{
-    font-size:21px;
-    font-weight:bold;
-    margin-bottom:40px;
-}
-
+.sidebar{width:245px;background:#0d172b;padding:28px 18px;border-right:1px solid #24334c;flex-shrink:0}
+.logo{font-size:21px;font-weight:bold;margin-bottom:40px}
 .logo span{color:#39c7ff}
-
-nav a{
-    display:block;
-    color:#a9bad5;
-    text-decoration:none;
-    padding:14px;
-    border-radius:10px;
-    margin:5px 0;
-}
-
-nav a:hover,nav a.active{
-    background:linear-gradient(90deg,#164c83,#252a68);
-    color:white;
-}
-
-.main{
-    flex:1;
-    padding:35px;
-    min-width:0;
-}
-
+nav a{display:block;color:#a9bad5;text-decoration:none;padding:14px;border-radius:10px;margin:5px 0}
+nav a:hover,nav a.active{background:linear-gradient(90deg,#164c83,#252a68);color:white}
+.main{flex:1;padding:35px;min-width:0}
 h1{font-size:29px}
-
-.subtitle{
-    color:#8194b2;
-    margin-top:8px;
-    line-height:1.6;
-}
-
-.panel{
-    margin-top:25px;
-    background:#101c31;
-    border:1px solid #263858;
-    padding:25px;
-    border-radius:16px;
-}
-
-.cards{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:17px;
-    margin-top:20px;
-}
-
-.card{
-    background:#14233c;
-    border:1px solid #29466d;
-    border-radius:14px;
-    padding:22px;
-}
-
+.subtitle{color:#8194b2;margin-top:8px;line-height:1.6}
+.panel{margin-top:25px;background:#101c31;border:1px solid #263858;padding:25px;border-radius:16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:20px}
+.card{background:#14233c;border:1px solid #29466d;border-radius:14px;padding:22px}
 .card h3{margin:0 0 10px}
-
-.card p{
-    color:#91a5c5;
-    font-size:14px;
-    line-height:1.6;
-}
-
-input,select{
-    width:100%;
-    padding:14px;
-    background:#0b1629;
-    border:1px solid #29466d;
-    border-radius:9px;
-    color:white;
-    margin-top:10px;
-}
-
-label{
-    display:block;
-    margin-top:14px;
-}
-
-button{
-    background:linear-gradient(90deg,#168ce9,#6758ec);
-    border:0;
-    border-radius:9px;
-    color:white;
-    padding:13px 18px;
-    font-weight:bold;
-    cursor:pointer;
-    margin-top:14px;
-    width:100%;
-}
-
+.card p{color:#91a5c5;font-size:14px;line-height:1.6}
+input,select{width:100%;padding:14px;background:#0b1629;border:1px solid #29466d;border-radius:9px;color:white;margin-top:10px}
+label{display:block;margin-top:14px}
+button{background:linear-gradient(90deg,#168ce9,#6758ec);border:0;border-radius:9px;color:white;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:14px;width:100%}
 button:hover{opacity:.9}
-
-button:disabled{
-    opacity:.5;
-    cursor:not-allowed;
-}
-
-.message{
-    padding:15px;
-    border-radius:10px;
-    margin-top:20px;
-    background:#123d3b;
-    color:#6fffd0;
-}
-
-.error{
-    background:#4a202c;
-    color:#ffb6c1;
-}
-
-.tournament{
-    background:#14233c;
-    border:1px solid #29466d;
-    border-radius:12px;
-    padding:18px;
-    margin-top:13px;
-}
-
-.tournament-top{
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-    flex-wrap:wrap;
-}
-
-.code{
-    color:#50d5ff;
-    font-weight:bold;
-    letter-spacing:2px;
-}
-
-.details{
-    color:#91a5c5;
-    font-size:13px;
-    margin-top:10px;
-    line-height:1.8;
-}
-
-.empty{
-    color:#8194b2;
-    margin-top:15px;
-}
-
-.host-panel{
-    margin-top:20px;
-    padding:22px;
-    background:#102b40;
-    border:1px solid #2676a5;
-    border-radius:12px;
-}
-
-.host-link{
-    overflow-wrap:anywhere;
-    color:#50d5ff;
-    font-size:13px;
-}
-
-.status{
-    color:#6fffd0;
-    font-weight:bold;
-}
-
-.waiting{
-    color:#ffd36e;
-    font-weight:bold;
-}
-
-.host-stats{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:12px;
-    margin-top:20px;
-}
-
-.stat{
-    background:#14233c;
-    padding:17px;
-    border-radius:10px;
-    text-align:center;
-}
-
-.stat strong{
-    display:block;
-    color:#50d5ff;
-    font-size:25px;
-    margin-top:8px;
-}
-
-.host-actions{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
-    margin-top:15px;
-}
-
+button:disabled{opacity:.5;cursor:not-allowed}
+.message{padding:15px;border-radius:10px;margin-top:20px;background:#123d3b;color:#6fffd0}
+.error{background:#4a202c;color:#ffb6c1}
+.tournament{background:#14233c;border:1px solid #29466d;border-radius:12px;padding:18px;margin-top:13px}
+.tournament-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.code{color:#50d5ff;font-weight:bold;letter-spacing:2px}
+.details{color:#91a5c5;font-size:13px;margin-top:10px;line-height:1.8}
+.empty{color:#8194b2;margin-top:15px}
+.host-panel{margin-top:20px;padding:22px;background:#102b40;border:1px solid #2676a5;border-radius:12px}
+.host-link{overflow-wrap:anywhere;color:#50d5ff;font-size:13px}
+.status{color:#6fffd0;font-weight:bold}
+.waiting{color:#ffd36e;font-weight:bold}
+.host-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.stat{background:#14233c;padding:17px;border-radius:10px;text-align:center}
+.stat strong{display:block;color:#50d5ff;font-size:25px;margin-top:8px}
+.host-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
 .host-actions button{margin-top:0}
-
-.finish-button{
-    background:linear-gradient(90deg,#b83250,#742c85);
-}
-
-.ranking{
-    margin-top:20px;
-    background:#0b1629;
-    padding:17px;
-    border-radius:12px;
-}
-
-.ranking-row{
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-    padding:12px;
-    border-bottom:1px solid #263858;
-}
-
+.finish-button{background:linear-gradient(90deg,#b83250,#742c85)}
+.ranking{margin-top:20px;background:#0b1629;padding:17px;border-radius:12px}
+.ranking-row{display:flex;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid #263858}
 .ranking-row:last-child{border-bottom:0}
-
-.player-xp{
-    color:#50d5ff;
-    font-weight:bold;
-}
-
-.player-link{
-    display:block;
-    text-align:center;
-    margin-top:15px;
-    padding:14px;
-    background:#164c83;
-    color:white;
-    border-radius:9px;
-    text-decoration:none;
-    font-weight:bold;
-}
-
-@@media(max-width:850px){
-    .cards{grid-template-columns:1fr}
-}
-
+.player-xp{color:#50d5ff;font-weight:bold}
+.player-link{display:block;text-align:center;margin-top:15px;padding:14px;background:#164c83;color:white;border-radius:9px;text-decoration:none;font-weight:bold}
+@@media(max-width:850px){.cards{grid-template-columns:1fr}}
 @@media(max-width:600px){
     .layout{display:block}
     .sidebar{width:100%}
@@ -291,12 +74,10 @@ button:disabled{
 </head>
 
 <body>
-
 <div class="layout">
 
 <aside class="sidebar">
     <div class="logo">QUIZ <span>CREATOR</span></div>
-
     <nav>
         <a href="/">▦ Dashboard</a>
         <a class="active" href="/Tournaments">🏆 Турнирлер</a>
@@ -311,7 +92,6 @@ button:disabled{
 <main class="main">
 
 <h1>🏆 Турнир орталығы</h1>
-
 <p class="subtitle">
     Турнир құр, достарыңды шақыр. Ұйымдастырушы турнирді өзі бастайды.
 </p>
@@ -328,13 +108,11 @@ button:disabled{
 {
     <section class="host-panel">
 
+        @Html.AntiForgeryToken()
+
         <h2>🔐 Ұйымдастырушы панелі</h2>
 
-        <p>
-            Турнир коды:
-            <strong class="code">@Model.WatchCode</strong>
-        </p>
-
+        <p>Турнир коды: <strong class="code">@Model.WatchCode</strong></p>
         <p>Қатысушылар осы код арқылы турнирге қосылады.</p>
 
         <p class="host-link">
@@ -342,58 +120,25 @@ button:disabled{
             <span id="hostLink"></span>
         </p>
 
-        <button type="button" id="copyHostLink">
-            Сілтемені көшіру
-        </button>
+        <button type="button" id="copyHostLink">Сілтемені көшіру</button>
 
         <div class="host-stats">
-
-            <div class="stat">
-                Қатысушылар
-                <strong id="participantCount">0</strong>
-            </div>
-
-            <div class="stat">
-                Қазіргі сұрақ
-                <strong id="questionNumber">0 / 0</strong>
-            </div>
-
-            <div class="stat">
-                Жауап бергендер
-                <strong id="answeredCount">0</strong>
-            </div>
-
+            <div class="stat">Қатысушылар<strong id="participantCount">0</strong></div>
+            <div class="stat">Қазіргі сұрақ<strong id="questionNumber">0 / 0</strong></div>
+            <div class="stat">Жауап бергендер<strong id="answeredCount">0</strong></div>
         </div>
 
         <div class="host-actions">
-
-            <button type="button" id="startTournament">
-                🚀 Турнирді бастау
-            </button>
-
-            <button type="button" id="nextQuestion" disabled>
-                ➡️ Келесі сұрақ
-            </button>
-
-            <button type="button" id="finishTournament"
-                    class="finish-button" disabled>
-                🏁 Турнирді аяқтау
-            </button>
-
+            <button type="button" id="startTournament">🚀 Турнирді бастау</button>
+            <button type="button" id="nextQuestion" disabled>➡️ Келесі сұрақ</button>
+            <button type="button" id="finishTournament" class="finish-button" disabled>🏁 Турнирді аяқтау</button>
         </div>
 
-        <a id="openPlayerQuiz"
-           class="player-link"
-           href="#"
-           target="_blank"
-           rel="noopener"
-           style="display:none">
+        <a id="openPlayerQuiz" class="player-link" href="#" target="_blank" rel="noopener" style="display:none">
             🎮 Тестті ойыншы ретінде ашу
         </a>
 
-        <p id="hostMessage" class="message">
-            Ұйымдастырушы панелі дайын.
-        </p>
+        <p id="hostMessage" class="message">Ұйымдастырушы панелі дайын.</p>
 
         <div class="ranking">
             <h3>🏆 Қатысушылар рейтингі</h3>
@@ -401,19 +146,13 @@ button:disabled{
                 <p class="empty">Рейтинг жүктелуде...</p>
             </div>
         </div>
-
     </section>
 }
 else if (!string.IsNullOrWhiteSpace(Model.WatchCode))
 {
     <section class="host-panel">
         <h3>⏳ Турнирге қосылдың!</h3>
-
-        <p>
-            Турнир коды:
-            <strong class="code">@Model.WatchCode</strong>
-        </p>
-
+        <p>Турнир коды: <strong class="code">@Model.WatchCode</strong></p>
         <p class="waiting" id="participantStatus">
             Ұйымдастырушының турнирді бастауын күтіп тұр...
         </p>
@@ -427,21 +166,15 @@ else if (!string.IsNullOrWhiteSpace(Model.WatchCode))
         <p>Тестті таңдап, жаңа турнир аш.</p>
 
         <form method="post" asp-page-handler="Create">
-
             <label>Турнир атауы</label>
-            <input asp-for="CreateTitle"
-                   placeholder="Мысалы: IT Champions League"
-                   maxlength="60" required>
+            <input asp-for="CreateTitle" placeholder="Мысалы: IT Champions League" maxlength="60" required>
 
             <label>Ұйымдастырушының аты</label>
-            <input asp-for="CreatorName"
-                   placeholder="Атыңды енгіз"
-                   maxlength="30" required>
+            <input asp-for="CreatorName" placeholder="Атыңды енгіз" maxlength="30" required>
 
             <label>Тестті таңда</label>
             <select asp-for="SelectedQuizId" required>
                 <option value="">-- Тест таңда --</option>
-
                 @foreach (var quiz in Model.Quizzes)
                 {
                     <option value="@quiz.Id">@quiz.Title</option>
@@ -449,11 +182,9 @@ else if (!string.IsNullOrWhiteSpace(Model.WatchCode))
             </select>
 
             <label>Қатысушылар саны (2–50)</label>
-            <input asp-for="MaxParticipants"
-                   type="number" min="2" max="50" required>
+            <input asp-for="MaxParticipants" type="number" min="2" max="50" required>
 
             <button type="submit">🏆 Турнир құру</button>
-
         </form>
     </div>
 
@@ -462,61 +193,41 @@ else if (!string.IsNullOrWhiteSpace(Model.WatchCode))
         <p>Ұйымдастырушы жіберген кодты енгіз.</p>
 
         <form method="post" asp-page-handler="Join">
-
             <label>Турнир коды</label>
-            <input asp-for="JoinCode"
-                   placeholder="Мысалы: QZ-482135"
-                   maxlength="9" required>
+            <input asp-for="JoinCode" placeholder="Мысалы: QZ-482135" maxlength="9" required>
 
             <label>Ойыншының аты</label>
-            <input asp-for="PlayerName"
-                   placeholder="Атыңды енгіз"
-                   maxlength="30" required>
+            <input asp-for="PlayerName" placeholder="Атыңды енгіз" maxlength="30" required>
 
             <button type="submit">🚀 Турнирге қосылу</button>
-
         </form>
     </div>
 
 </section>
 
 <section class="panel">
-
     <h2>📋 Барлық турнирлер</h2>
 
     @if (Model.Tournaments.Count == 0)
     {
-        <p class="empty">
-            Әзірге турнир жоқ. Бірінші турнирді өзің құр!
-        </p>
+        <p class="empty">Әзірге турнир жоқ. Бірінші турнирді өзің құр!</p>
     }
     else
     {
-        @foreach (var tournament in Model.Tournaments
-            .OrderByDescending(t => t.CreatedAt))
+        @foreach (var tournament in Model.Tournaments.OrderByDescending(t => t.CreatedAt))
         {
             <div class="tournament">
-
                 <div class="tournament-top">
                     <h3>@tournament.Title</h3>
                     <span class="code">@tournament.Code</span>
                 </div>
 
                 <div class="details">
-
                     Ұйымдастырушы: @tournament.CreatorName<br>
-
-                    Қатысушылар:
-                    @tournament.Participants.Count /
-                    @tournament.MaxParticipants<br>
-
+                    Қатысушылар: @tournament.Participants.Count / @tournament.MaxParticipants<br>
                     Тест:
-                    @(Model.Quizzes.FirstOrDefault(
-                        q => q.Id == tournament.QuizId)?.Title
-                        ?? "Тест табылмады")<br>
-
+                    @(Model.Quizzes.FirstOrDefault(q => q.Id == tournament.QuizId)?.Title ?? "Тест табылмады")<br>
                     Күйі:
-
                     @if (tournament.Finished)
                     {
                         <span class="status">🏁 Аяқталды</span>
@@ -527,22 +238,14 @@ else if (!string.IsNullOrWhiteSpace(Model.WatchCode))
                     }
                     else
                     {
-                        <span class="waiting">
-                            🟡 Қатысушылар күтілуде
-                        </span>
+                        <span class="waiting">🟡 Қатысушылар күтілуде</span>
                     }
-
                     <br>
-
-                    Құрылған уақыты:
-                    @tournament.CreatedAt.ToString("dd.MM.yyyy HH:mm")
-
+                    Құрылған уақыты: @tournament.CreatedAt.ToString("dd.MM.yyyy HH:mm")
                 </div>
-
             </div>
         }
     }
-
 </section>
 
 </main>
@@ -551,14 +254,10 @@ else if (!string.IsNullOrWhiteSpace(Model.WatchCode))
 @if (!string.IsNullOrWhiteSpace(Model.WatchCode))
 {
 <script>
-const watchCode = @Html.Raw(
-    System.Text.Json.JsonSerializer.Serialize(Model.WatchCode));
-
-const hostKey = @Html.Raw(
-    System.Text.Json.JsonSerializer.Serialize(Model.WatchHostKey));
-
-const hostPlayerName = @Html.Raw(
-    System.Text.Json.JsonSerializer.Serialize(hostPlayerName));
+const watchCode = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WatchCode));
+const hostKey = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WatchHostKey));
+const hostPlayerName = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(hostPlayerName));
+const playerName = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PlayerName));
 
 const isHost = hostKey.length > 0;
 
@@ -577,12 +276,12 @@ const playerUrl =
 
 async function getStatus() {
     const response = await fetch(
-        "/Tournaments?handler=Status&code=" +
-        encodeURIComponent(watchCode)
+        "/Tournaments?handler=Status&code=" + encodeURIComponent(watchCode),
+        { cache: "no-store" }
     );
 
     if (!response.ok) {
-        throw new Error("Турнир күйін алу мүмкін болмады.");
+        throw new Error("Турнир күйін алу мүмкін болмады. HTTP " + response.status);
     }
 
     return await response.json();
@@ -593,43 +292,58 @@ async function sendHostAction(handler) {
         'input[name="__RequestVerificationToken"]'
     );
 
-    if (!token) {
-        throw new Error("Қауіпсіздік токені табылмады. Бетті жаңарт.");
+    if (!token || !token.value) {
+        throw new Error("Қауіпсіздік токені табылмады. Бетті Ctrl+F5 арқылы жаңарт.");
     }
 
     const body = new URLSearchParams();
-
     body.append("code", watchCode);
     body.append("hostKey", hostKey);
     body.append("__RequestVerificationToken", token.value);
 
     const response = await fetch(
-        "/Tournaments?handler=" + handler,
+        "/Tournaments?handler=" + encodeURIComponent(handler),
         {
             method: "POST",
             headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
+                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                "RequestVerificationToken": token.value,
+                "X-Requested-With": "XMLHttpRequest"
             },
-            body: body.toString()
+            body: body.toString(),
+            credentials: "same-origin"
         }
     );
 
     const resultText = await response.text();
 
     if (!response.ok) {
-        throw new Error(resultText);
+        throw new Error(
+            "Сервер қатесі: HTTP " + response.status +
+            ". " + resultText.substring(0, 400)
+        );
     }
 
     try {
-        return JSON.parse(resultText);
-    } catch {
-        return {};
+        const result = JSON.parse(resultText);
+
+        if (result.success === false || result.error) {
+            throw new Error(result.error || result.message || "Әрекет орындалмады.");
+        }
+
+        return result;
+    }
+    catch (error) {
+        if (error instanceof SyntaxError) {
+            throw new Error("Сервер JSON орнына басқа жауап қайтарды: " +
+                resultText.substring(0, 250));
+        }
+        throw error;
     }
 }
 
 function renderRanking(ranking) {
     const list = document.getElementById("rankingList");
-
     list.replaceChildren();
 
     if (!ranking || ranking.length === 0) {
@@ -645,8 +359,7 @@ function renderRanking(ranking) {
         row.className = "ranking-row";
 
         const player = document.createElement("span");
-        player.textContent =
-            item.place + ". " + item.player;
+        player.textContent = item.place + ". " + item.player;
 
         const xp = document.createElement("span");
         xp.className = "player-xp";
@@ -654,7 +367,6 @@ function renderRanking(ranking) {
 
         row.appendChild(player);
         row.appendChild(xp);
-
         list.appendChild(row);
     });
 }
@@ -665,16 +377,14 @@ async function updateStatus() {
 
         if (!data.found) {
             if (isHost) {
-                document.getElementById("hostMessage").textContent =
-                    "Турнир табылмады.";
+                document.getElementById("hostMessage").textContent = "Турнир табылмады.";
             }
             return;
         }
 
         if (!isHost) {
             if (data.finished) {
-                document.getElementById("participantStatus").textContent =
-                    "🏁 Турнир аяқталды.";
+                document.getElementById("participantStatus").textContent = "🏁 Турнир аяқталды.";
                 return;
             }
 
@@ -683,49 +393,34 @@ async function updateStatus() {
                     "/TournamentQuiz?code=" +
                     encodeURIComponent(watchCode) +
                     "&playerName=" +
-                    encodeURIComponent(
-                        @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PlayerName))
-                    );
+                    encodeURIComponent(playerName);
             }
-
             return;
         }
 
-        document.getElementById("participantCount").textContent =
-            data.participantCount;
-
+        document.getElementById("participantCount").textContent = data.participantCount;
         document.getElementById("questionNumber").textContent =
             data.started
                 ? data.questionNumber + " / " + data.totalQuestions
                 : "Басталған жоқ";
 
-        document.getElementById("answeredCount").textContent =
-            data.answeredCount;
+        document.getElementById("answeredCount").textContent = data.answeredCount;
 
         renderRanking(data.ranking);
 
-        const startButton =
-            document.getElementById("startTournament");
-
-        const nextButton =
-            document.getElementById("nextQuestion");
-
-        const finishButton =
-            document.getElementById("finishTournament");
-
-        const openPlayerQuiz =
-            document.getElementById("openPlayerQuiz");
+        const startButton = document.getElementById("startTournament");
+        const nextButton = document.getElementById("nextQuestion");
+        const finishButton = document.getElementById("finishTournament");
+        const openPlayerQuiz = document.getElementById("openPlayerQuiz");
 
         startButton.disabled =
-            data.started || data.finished ||
-            data.participantCount < 2;
+            data.started || data.finished || data.participantCount < 2;
 
         nextButton.disabled =
             !data.started || data.finished ||
             data.currentQuestionIndex >= data.totalQuestions - 1;
 
-        finishButton.disabled =
-            !data.started || data.finished;
+        finishButton.disabled = !data.started || data.finished;
 
         if (data.started && !data.finished) {
             openPlayerQuiz.style.display = "block";
@@ -740,8 +435,7 @@ async function updateStatus() {
     }
     catch (error) {
         if (isHost) {
-            document.getElementById("hostMessage").textContent =
-                error.message;
+            document.getElementById("hostMessage").textContent = error.message;
         }
     }
 }
@@ -749,90 +443,75 @@ async function updateStatus() {
 if (isHost) {
     document.getElementById("hostLink").textContent = hostUrl;
 
-    document.getElementById("copyHostLink")
-        .addEventListener("click", async () => {
-            try {
-                await navigator.clipboard.writeText(hostUrl);
+    document.getElementById("copyHostLink").addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(hostUrl);
+            document.getElementById("hostMessage").textContent = "Сілтеме көшірілді!";
+        }
+        catch {
+            document.getElementById("hostMessage").textContent =
+                "Сілтемені қолмен көшір: " + hostUrl;
+        }
+    });
 
-                document.getElementById("hostMessage").textContent =
-                    "Сілтеме көшірілді!";
-            }
-            catch {
-                document.getElementById("hostMessage").textContent =
-                    "Сілтемені қолмен көшір: " + hostUrl;
-            }
-        });
+    document.getElementById("startTournament").addEventListener("click", async () => {
+        const button = document.getElementById("startTournament");
+        const message = document.getElementById("hostMessage");
 
-    document.getElementById("startTournament")
-        .addEventListener("click", async () => {
-            const button = document.getElementById("startTournament");
-            const message = document.getElementById("hostMessage");
+        button.disabled = true;
+        message.textContent = "Турнир басталуда...";
 
-            button.disabled = true;
-            message.textContent = "Турнир басталуда...";
+        try {
+            await sendHostAction("Start");
+            message.textContent = "Турнир басталды! Ойыншыларға сұрақ ашылды.";
+            await updateStatus();
+        }
+        catch (error) {
+            message.textContent = "Қате: " + error.message;
+            button.disabled = false;
+        }
+    });
 
-            try {
-                await sendHostAction("Start");
+    document.getElementById("nextQuestion").addEventListener("click", async () => {
+        const button = document.getElementById("nextQuestion");
+        const message = document.getElementById("hostMessage");
 
-                message.textContent =
-                    "Турнир басталды! Ойыншыларға сұрақ ашылды.";
+        button.disabled = true;
+        message.textContent = "Келесі сұрақ ашылуда...";
 
-                await updateStatus();
-            }
-            catch (error) {
-                message.textContent = "Қате: " + error.message;
-                button.disabled = false;
-            }
-        });
+        try {
+            const result = await sendHostAction("Next");
+            message.textContent =
+                "✅ " + (result.questionNumber || "") + "-сұрақ ойыншыларға ашылды.";
+            await updateStatus();
+        }
+        catch (error) {
+            message.textContent = "Қате: " + error.message;
+            await updateStatus();
+        }
+    });
 
-    document.getElementById("nextQuestion")
-        .addEventListener("click", async () => {
-            const button = document.getElementById("nextQuestion");
-            const message = document.getElementById("hostMessage");
+    document.getElementById("finishTournament").addEventListener("click", async () => {
+        if (!confirm("Турнирді аяқтағың келе ме?")) {
+            return;
+        }
 
-            button.disabled = true;
-            message.textContent = "Келесі сұрақ ашылуда...";
+        const button = document.getElementById("finishTournament");
+        const message = document.getElementById("hostMessage");
 
-            try {
-                const result = await sendHostAction("Next");
+        button.disabled = true;
+        message.textContent = "Турнир аяқталуда...";
 
-                message.textContent =
-                    "✅ " + result.questionNumber +
-                    "-сұрақ барлық ойыншыға ашылды.";
-
-                await updateStatus();
-            }
-            catch (error) {
-                message.textContent = "Қате: " + error.message;
-                await updateStatus();
-            }
-        });
-
-    document.getElementById("finishTournament")
-        .addEventListener("click", async () => {
-            if (!confirm("Турнирді аяқтағың келе ме?")) {
-                return;
-            }
-
-            const button = document.getElementById("finishTournament");
-            const message = document.getElementById("hostMessage");
-
-            button.disabled = true;
-            message.textContent = "Турнир аяқталуда...";
-
-            try {
-                await sendHostAction("Finish");
-
-                message.textContent =
-                    "🏁 Турнир аяқталды! Қорытынды рейтинг дайын.";
-
-                await updateStatus();
-            }
-            catch (error) {
-                message.textContent = "Қате: " + error.message;
-                await updateStatus();
-            }
-        });
+        try {
+            await sendHostAction("Finish");
+            message.textContent = "🏁 Турнир аяқталды! Қорытынды рейтинг дайын.";
+            await updateStatus();
+        }
+        catch (error) {
+            message.textContent = "Қате: " + error.message;
+            await updateStatus();
+        }
+    });
 
     updateStatus();
     setInterval(updateStatus, 2000);
