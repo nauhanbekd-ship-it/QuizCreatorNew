@@ -1,3 +1,4 @@
+
 namespace QuizCreatorNew.Models;
 
 public class QuizData
@@ -6,6 +7,19 @@ public class QuizData
 
     public string Title { get; set; } = "";
 
+    // Жаңа көп сұрақты жүйе
+    public List<QuizQuestion> Questions { get; set; } = new();
+
+    // Бұрынғы тесттермен үйлесімділік үшін
+    public string Question { get; set; } = "";
+
+    public List<string> Answers { get; set; } = new();
+
+    public int CorrectAnswer { get; set; }
+}
+
+public class QuizQuestion
+{
     public string Question { get; set; } = "";
 
     public List<string> Answers { get; set; } = new();

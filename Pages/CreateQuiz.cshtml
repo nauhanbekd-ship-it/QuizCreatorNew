@@ -16,7 +16,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#080e1d;color:#edf3ff;font-family:Arial}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#0d172b;padding:28px 18px;border-right:1px solid #24334c}
+.sidebar{width:245px;background:#0d172b;padding:28px 18px;border-right:1px solid #24334c;flex-shrink:0}
 .logo{font-size:21px;font-weight:bold;margin-bottom:40px}
 .logo span{color:#39c7ff}
 nav a{display:block;color:#a9bad5;text-decoration:none;padding:14px;border-radius:10px;margin:5px 0}
@@ -24,12 +24,19 @@ nav a:hover,nav a.active{background:linear-gradient(90deg,#164c83,#252a68);color
 main{flex:1;padding:35px;min-width:0}
 .subtitle{color:#91a5c5}
 .panel{max-width:850px;margin-top:25px;background:#101c31;border:1px solid #263858;padding:25px;border-radius:16px}
-label{display:block;margin:20px 0 8px}
-input,textarea{width:100%;padding:14px;background:#0b1629;border:1px solid #29466d;border-radius:9px;color:white;font-size:15px}
-textarea{min-height:100px;resize:vertical}
-button{background:linear-gradient(90deg,#168ce9,#6758ec);border:0;border-radius:9px;color:white;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:18px}
-#message{color:#39c7ff;margin-top:15px}
-@@media(max-width:600px){.layout{display:block}.sidebar{width:100%}main{padding:20px}}
+label{display:block;margin:17px 0 8px}
+input,textarea,select{width:100%;padding:14px;background:#0b1629;border:1px solid #29466d;border-radius:9px;color:white;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+.question-card{background:#14233c;border:1px solid #29466d;border-radius:13px;padding:20px;margin-top:20px}
+.question-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.question-header h3{margin:0;color:#50d5ff}
+button{border:0;border-radius:9px;color:white;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:18px}
+.save{background:linear-gradient(90deg,#168ce9,#6758ec);width:100%}
+.add{background:#126a55}
+.remove{background:#8d3045;padding:9px 12px;margin:0}
+#message{color:#ffb6c1;margin-top:15px}
+.counter{color:#91a5c5;margin-top:12px;font-size:14px}
+@@media(max-width:600px){.layout{display:block}.sidebar{width:100%}main{padding:20px}.panel{padding:16px}}
 </style>
 </head>
 <body>
@@ -49,34 +56,24 @@ button{background:linear-gradient(90deg,#168ce9,#6758ec);border:0;border-radius:
 
 <main>
 <h1>＋ Тест құрастыру</h1>
-<p class="subtitle">Өзіңнің жеке тестіңді дайында.</p>
+<p class="subtitle">Бір тестке 1–50 сұрақ қосуға болады.</p>
 
 <section class="panel">
 <h2>Жаңа тест</h2>
 
-<form method="post">
+<form method="post" id="quizForm">
 <label>Тест атауы</label>
-<input asp-for="Title" placeholder="Мысалы: C# негіздері" required>
+<input asp-for="Title" placeholder="Мысалы: C# негіздері" maxlength="100" required>
 
-<label>Сұрақ</label>
-<textarea asp-for="Question" placeholder="Сұрағыңды жаз..." required></textarea>
+<div id="questions"></div>
 
-<label>1-нұсқа</label>
-<input asp-for="Answer1" placeholder="Бірінші жауап" required>
+<button type="button" class="add" onclick="addQuestion()">
+＋ Сұрақ қосу
+</button>
 
-<label>2-нұсқа</label>
-<input asp-for="Answer2" placeholder="Екінші жауап" required>
+<div class="counter" id="counter">Сұрақ саны: 1 / 50</div>
 
-<label>3-нұсқа</label>
-<input asp-for="Answer3" placeholder="Үшінші жауап" required>
-
-<label>4-нұсқа</label>
-<input asp-for="Answer4" placeholder="Төртінші жауап" required>
-
-<label>Дұрыс жауап нөмірі (1–4)</label>
-<input asp-for="Correct" type="number" min="1" max="4" required>
-
-<button type="submit">Сақтау</button>
+<button type="submit" class="save">💾 Тестті сақтау</button>
 </form>
 
 @if (!string.IsNullOrEmpty(Model.Message))
@@ -86,5 +83,93 @@ button{background:linear-gradient(90deg,#168ce9,#6758ec);border:0;border-radius:
 </section>
 </main>
 </div>
+
+<script>
+let questionCount = 0;
+const container = document.getElementById("questions");
+
+function addQuestion() {
+    if (questionCount >= 50) {
+        alert("Бір тестке ең көбі 50 сұрақ қосуға болады!");
+        return;
+    }
+
+    const index = questionCount++;
+
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.id = "question-" + index;
+
+    card.innerHTML = `
+        <div class="question-header">
+            <h3>Сұрақ ${index + 1}</h3>
+            <button type="button" class="remove" onclick="removeQuestion(${index})">Өшіру</button>
+        </div>
+
+        <label>Сұрақ мәтіні</label>
+        <textarea name="Questions[${index}].Question" placeholder="Сұрағыңды жаз..." required></textarea>
+
+        <label>1-нұсқа</label>
+        <input name="Questions[${index}].Answers[0]" placeholder="Бірінші жауап" required>
+
+        <label>2-нұсқа</label>
+        <input name="Questions[${index}].Answers[1]" placeholder="Екінші жауап" required>
+
+        <label>3-нұсқа</label>
+        <input name="Questions[${index}].Answers[2]" placeholder="Үшінші жауап" required>
+
+        <label>4-нұсқа</label>
+        <input name="Questions[${index}].Answers[3]" placeholder="Төртінші жауап" required>
+
+        <label>Дұрыс жауап</label>
+        <select name="Questions[${index}].CorrectAnswer" required>
+            <option value="">Дұрыс жауапты таңда</option>
+            <option value="1">1-нұсқа</option>
+            <option value="2">2-нұсқа</option>
+            <option value="3">3-нұсқа</option>
+            <option value="4">4-нұсқа</option>
+        </select>
+    `;
+
+    container.appendChild(card);
+    updateCounter();
+}
+
+function removeQuestion(index) {
+    const card = document.getElementById("question-" + index);
+    if (card) {
+        card.remove();
+        updateCounter();
+    }
+}
+
+function updateCounter() {
+    const count = container.querySelectorAll(".question-card").length;
+    document.getElementById("counter").textContent =
+        "Сұрақ саны: " + count + " / 50";
+}
+
+addQuestion();
+
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+    const cards = container.querySelectorAll(".question-card");
+
+    if (cards.length === 0) {
+        event.preventDefault();
+        alert("Кемінде бір сұрақ қос!");
+        return;
+    }
+
+    // ASP.NET Core коллекция индексі үздіксіз болуы керек.
+    cards.forEach((card, newIndex) => {
+        card.querySelectorAll("[name]").forEach(input => {
+            input.name = input.name.replace(
+                /Questions\[\d+\]/,
+                "Questions[" + newIndex + "]"
+            );
+        });
+    });
+});
+</script>
 </body>
 </html>

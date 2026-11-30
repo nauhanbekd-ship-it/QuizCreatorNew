@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using QuizCreatorNew.Models;
@@ -18,52 +19,59 @@ public class CreateQuizModel : PageModel
     public string Title { get; set; } = "";
 
     [BindProperty]
-    public string Question { get; set; } = "";
-
-    [BindProperty]
-    public string Answer1 { get; set; } = "";
-
-    [BindProperty]
-    public string Answer2 { get; set; } = "";
-
-    [BindProperty]
-    public string Answer3 { get; set; } = "";
-
-    [BindProperty]
-    public string Answer4 { get; set; } = "";
-
-    [BindProperty]
-    public int Correct { get; set; }
+    public List<QuizQuestion> Questions { get; set; } = new()
+    {
+        new QuizQuestion()
+    };
 
     public string Message { get; set; } = "";
 
     public async Task<IActionResult> OnPostAsync()
     {
-        if (string.IsNullOrWhiteSpace(Title) ||
-            string.IsNullOrWhiteSpace(Question) ||
-            string.IsNullOrWhiteSpace(Answer1) ||
-            string.IsNullOrWhiteSpace(Answer2) ||
-            string.IsNullOrWhiteSpace(Answer3) ||
-            string.IsNullOrWhiteSpace(Answer4) ||
-            Correct < 1 || Correct > 4)
+        if (string.IsNullOrWhiteSpace(Title))
         {
-            Message = "Барлық өрісті дұрыс толтыр!";
+            Message = "Тест атауын енгіз!";
             return Page();
+        }
+
+        if (Questions == null || Questions.Count == 0 ||
+            Questions.Count > 50)
+        {
+            Message = "1 мен 50 аралығында сұрақ қос!";
+            return Page();
+        }
+
+        foreach (var question in Questions)
+        {
+            if (string.IsNullOrWhiteSpace(question.Question) ||
+                question.Answers == null ||
+                question.Answers.Count != 4 ||
+                question.Answers.Any(string.IsNullOrWhiteSpace) ||
+                question.CorrectAnswer < 1 ||
+                question.CorrectAnswer > 4)
+            {
+                Message = "Әр сұраққа 4 жауап нұсқасын және дұрыс жауапты толтыр!";
+                return Page();
+            }
         }
 
         var quiz = new QuizData
         {
             Title = Title.Trim(),
-            Question = Question.Trim(),
-            Answers = new List<string>
+            Questions = Questions.Select(q => new QuizQuestion
             {
-                Answer1.Trim(),
-                Answer2.Trim(),
-                Answer3.Trim(),
-                Answer4.Trim()
-            },
-            CorrectAnswer = Correct
+                Question = q.Question.Trim(),
+                Answers = q.Answers.Select(a => a.Trim()).ToList(),
+                CorrectAnswer = q.CorrectAnswer
+            }).ToList()
         };
+
+        // Ескі жүйемен үйлесімділік
+        var firstQuestion = quiz.Questions[0];
+
+        quiz.Question = firstQuestion.Question;
+        quiz.Answers = firstQuestion.Answers;
+        quiz.CorrectAnswer = firstQuestion.CorrectAnswer;
 
         await _storage.AddAsync(quiz);
 

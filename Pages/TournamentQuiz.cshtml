@@ -12,8 +12,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Турнир тесті | QUIZ CREATOR</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
     margin:0;
     min-height:100vh;
@@ -25,6 +27,7 @@ body{
     align-items:center;
     padding:20px;
 }
+
 .container{
     width:100%;
     max-width:750px;
@@ -34,13 +37,75 @@ body{
     padding:30px;
     box-shadow:0 15px 50px #0005;
 }
+
 .logo{
     color:#39c7ff;
     font-weight:bold;
     font-size:20px;
     text-align:center;
 }
+
 h1{text-align:center;margin-top:20px}
+
+.info{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.info div{
+    background:#14233c;
+    padding:12px 16px;
+    border-radius:10px;
+    color:#50d5ff;
+}
+
+.timer-box{
+    margin-top:22px;
+    padding:18px;
+    background:#14233c;
+    border:1px solid #29466d;
+    border-radius:14px;
+    text-align:center;
+}
+
+.timer-label{
+    color:#9eb4d3;
+    font-size:14px;
+}
+
+.timer{
+    font-size:38px;
+    font-weight:bold;
+    color:#39c7ff;
+    margin:8px 0;
+}
+
+.timer.warning{
+    color:#ffb84d;
+}
+
+.timer.danger{
+    color:#ff5e75;
+}
+
+.timer-track{
+    height:9px;
+    background:#26364e;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:12px;
+}
+
+.timer-fill{
+    height:100%;
+    width:100%;
+    background:linear-gradient(90deg,#168ce9,#39d5c5);
+    transition:width .3s linear;
+}
+
 .question{
     background:#14233c;
     padding:25px;
@@ -49,6 +114,7 @@ h1{text-align:center;margin-top:20px}
     font-size:21px;
     line-height:1.5;
 }
+
 .answer{
     display:block;
     padding:17px;
@@ -59,11 +125,17 @@ h1{text-align:center;margin-top:20px}
     cursor:pointer;
     transition:.2s;
 }
+
 .answer:hover{
     border-color:#39c7ff;
     background:#172d4b;
 }
-.answer input{margin-right:12px;accent-color:#39c7ff}
+
+.answer input{
+    margin-right:12px;
+    accent-color:#39c7ff;
+}
+
 button{
     width:100%;
     padding:16px;
@@ -76,7 +148,14 @@ button{
     font-weight:bold;
     cursor:pointer;
 }
+
 button:hover{opacity:.9}
+
+button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
 .message{
     margin-top:20px;
     padding:18px;
@@ -86,7 +165,17 @@ button:hover{opacity:.9}
     text-align:center;
     line-height:1.6;
 }
-.finished{text-align:center;margin-top:20px}
+
+.waiting{
+    background:#14233c;
+    color:#ffd477;
+}
+
+.expired{
+    background:#442b32;
+    color:#ff9da9;
+}
+
 .back{
     display:block;
     text-align:center;
@@ -94,55 +183,192 @@ button:hover{opacity:.9}
     color:#50d5ff;
     text-decoration:none;
 }
+
+.progress{
+    height:8px;
+    background:#26364e;
+    border-radius:20px;
+    margin-top:20px;
+    overflow:hidden;
+}
+
+.progress div{
+    height:100%;
+    background:linear-gradient(90deg,#168ce9,#6758ec);
+}
+
+[hidden]{display:none!important}
+
 @@media(max-width:500px){
     .container{padding:20px}
     .question{font-size:18px}
+    .timer{font-size:32px}
 }
 </style>
 </head>
+
 <body>
 <div class="container">
+
     <div class="logo">QUIZ CREATOR</div>
     <h1>🏆 Турнир тесті</h1>
 
-    @if (Model.Quiz != null)
+    @if (Model.IsFinished)
     {
-        <div class="question">
-            **@Model.Quiz.Title**
-            <p>@Model.Quiz.Question</p>
+        <div class="message">
+            <h2>🏆 Турнир аяқталды!</h2>
+            <p>@Model.Message</p>
+            <p>Жиналған XP: <strong>@Model.CurrentXP</strong></p>
         </div>
 
-        @if (!Model.IsFinished)
-        {
-            <form method="post" asp-page-handler="Submit">
-                <input type="hidden" asp-for="Code" />
+        <a class="back" href="/Tournaments">Турнирлерге оралу</a>
+    }
+    else if (Model.CurrentQuestion != null)
+    {
+        <div class="info">
+            <div>👤 @Model.PlayerName</div>
+            <div>⭐ XP: @Model.CurrentXP</div>
+            <div>📝 @Model.CurrentQuestionNumber / @Model.TotalQuestions</div>
+        </div>
 
-                @for (int i = 0; i < Model.Quiz.Answers.Count; i++)
+        <div class="progress">
+            <div style="width:@((Model.CurrentQuestionNumber * 100.0 / Math.Max(Model.TotalQuestions, 1)).ToString(System.Globalization.CultureInfo.InvariantCulture))%"></div>
+        </div>
+
+        <div class="timer-box">
+            <div class="timer-label">⏱️ Сұраққа қалған уақыт</div>
+            <div id="timer" class="timer">@Model.RemainingSeconds</div>
+            <div class="timer-track">
+                <div id="timerFill" class="timer-fill"></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <strong>@Model.Quiz?.Title</strong>
+            <p>@Model.CurrentQuestion.Question</p>
+        </div>
+
+        @if (!Model.HasAnswered && !Model.TimeExpired)
+        {
+            <form id="answerForm" method="post" asp-page-handler="Submit">
+                <input type="hidden" asp-for="Code" />
+                <input type="hidden" asp-for="PlayerName" />
+
+                @for (int i = 0; i < Model.CurrentQuestion.Answers.Count; i++)
                 {
                     <label class="answer">
                         <input type="radio"
                                name="Answer"
                                value="@(i + 1)"
                                required />
-                        @Model.Quiz.Answers[i]
+                        @Model.CurrentQuestion.Answers[i]
                     </label>
                 }
 
-                <button type="submit">Жауапты жіберу</button>
+                <button id="submitButton" type="submit">Жауапты жіберу</button>
             </form>
+
+            <div id="expiredMessage" class="message expired" hidden>
+                ⏰ Уақыт аяқталды! Келесі сұрақты күтіңіз.
+            </div>
+        }
+        else if (Model.HasAnswered)
+        {
+            <div class="message">
+                @Model.Message
+                <p>Жиналған XP: <strong>@Model.CurrentXP</strong></p>
+            </div>
+
+            <div class="message waiting">
+                ⏳ Ұйымдастырушы келесі сұрақты ашқанша күтіңіз.
+            </div>
         }
         else
         {
-            <div class="finished">
-                <div class="message">@Model.Message</div>
-                <a class="back" href="/Tournaments">Турнирлерге оралу</a>
+            <div class="message expired">
+                ⏰ Уақыт аяқталды! Жауап қабылданбайды.
+            </div>
+
+            <div class="message waiting">
+                ⏳ Келесі сұрақты күтіңіз.
             </div>
         }
     }
     else
     {
-        <div class="message">Тест жүктелуде...</div>
+        <div class="message waiting">
+            @Model.Message
+        </div>
     }
+
 </div>
+
+@if (!Model.IsFinished)
+{
+    <script>
+        const timerElement = document.getElementById("timer");
+        const timerFill = document.getElementById("timerFill");
+        const answerForm = document.getElementById("answerForm");
+        const expiredMessage = document.getElementById("expiredMessage");
+        const submitButton = document.getElementById("submitButton");
+
+        const serverEndTime = new Date('@(Model.QuestionEndsAt?.ToString("o") ?? "")').getTime();
+        const initialRemaining = @Model.RemainingSeconds;
+        const totalSeconds = 20;
+
+        let expired = @(Model.TimeExpired.ToString().ToLower());
+
+        function updateTimer() {
+            if (!timerElement || expired) return;
+
+            let remaining;
+
+            if (Number.isFinite(serverEndTime) && serverEndTime > 0) {
+                remaining = Math.max(0, Math.ceil((serverEndTime - Date.now()) / 1000));
+            } else {
+                remaining = initialRemaining;
+            }
+
+            timerElement.textContent = remaining;
+
+            const percentage = Math.max(0, Math.min(100, remaining / totalSeconds * 100));
+
+            if (timerFill) {
+                timerFill.style.width = percentage + "%";
+            }
+
+            timerElement.classList.remove("warning", "danger");
+
+            if (remaining <= 5) {
+                timerElement.classList.add("danger");
+            } else if (remaining <= 10) {
+                timerElement.classList.add("warning");
+            }
+
+            if (remaining <= 0) {
+                expired = true;
+
+                if (answerForm) {
+                    answerForm.hidden = true;
+                }
+
+                if (expiredMessage) {
+                    expiredMessage.hidden = false;
+                }
+            }
+        }
+
+        updateTimer();
+
+        if (timerElement && !expired) {
+            setInterval(updateTimer, 250);
+        }
+
+        // Сервердегі жаңа сұрақты немесе турнирдің аяқталғанын тексеру
+        setInterval(function () {
+            location.reload();
+        }, 3000);
+    </script>
+}
 </body>
 </html>
